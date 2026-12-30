@@ -1,4 +1,8 @@
-FROM python:3.12-alpine
+FROM python:3.12-slim
+
 WORKDIR /app
-RUN echo "app provisoire" > index.html
-CMD ["python", "-m", "http.server", "5000"]
+COPY server.py .
+RUN pip install --no-cache-dir psycopg2-binary
+
+EXPOSE 8000
+CMD ["python", "server.py"]
